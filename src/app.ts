@@ -1,3 +1,4 @@
+import { waitlistRouter } from "@/modules/waitlist/waitlist.routes";
 import cors from "cors";
 import express, { type NextFunction, type Request, type Response } from "express";
 import helmet from "helmet";
@@ -64,6 +65,7 @@ export function createApp() {
   app.use("/messages", messagesRouter);
   app.use("/privacy-center", privacyCenterRouter);
   app.use("/subscription", subscriptionRouter);
+  app.use("/waitlist", waitlistRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

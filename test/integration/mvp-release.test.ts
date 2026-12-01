@@ -311,3 +311,16 @@ describe("Community moderation (Play UGC policy)", () => {
     expect(page.text).toContain("Community guidelines");
   });
 });
+
+describe("Website waitlist", () => {
+  it("stores a sign-up once per email, case-insensitively, without an account", async () => {
+    const email = `Ada.${Date.now()}@Example.com`;
+    await request(app).post("/waitlist").send({ name: "Ada Okafor", email, source: "HomeClient" }).expect(201);
+    await request(app).post("/waitlist").send({ email: email.toLowerCase(), source: "TagsClient" }).expect(201);
+    const rows = await prisma.waitlistSignup.findMany({ where: { email: email.toLowerCase() } });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toEqual(expect.objectContaining({ name: "Ada Okafor", source: "TagsClient" }));
+
+    await request(app).post("/waitlist").send({ email: "not-an-email" }).expect(400);
+  });
+});

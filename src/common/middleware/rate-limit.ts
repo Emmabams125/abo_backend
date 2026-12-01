@@ -19,3 +19,6 @@ export const otpRequestLimiter = createRateLimiter(60_000, 5);
 
 /** Community alerts are visible to any nearby user — cap posting to deter spam. */
 export const communityAlertLimiter = createRateLimiter(60 * 60_000, 5);
+
+// Public website form: a few tries a minute per IP is plenty for a person.
+export const waitlistLimiter = createRateLimiter(60_000, 5);

@@ -521,3 +521,17 @@ model Invoice {
   @@index([subscriptionId, issuedAt])
   @@map("invoices")
 }
+
+/// People who joined the waitlist on the aaboo.tech website.
+model WaitlistSignup {
+  id        String   @id @default(uuid())
+  /// Lower-cased; one row per address.
+  email     String   @unique
+  name      String?
+  /// Which page's form they used (e.g. "HomeClient", "TagsClient").
+  source    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("waitlist_signups")
+}
